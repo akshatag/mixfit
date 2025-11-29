@@ -24,3 +24,19 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes spin-in-out {
+  0% {
+    transform: rotate(0deg);
+  }
+  85% {
+    transform: rotate(720deg);
+  }
+  100% {
+    transform: rotate(720deg);
+  }
+}
+
+.animate-spin-in-out {
+  animation: spin-in-out 2.5s ease-in-out infinite;
+}
