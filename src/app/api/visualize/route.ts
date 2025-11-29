@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
     // Read model image from public folder
-    const modelPath = path.join(process.cwd(), "public", "model.jpg")
+    const modelPath = path.join(process.cwd(), "public", "model.png")
     const modelImageBuffer = fs.readFileSync(modelPath)
     const modelImageBase64 = modelImageBuffer.toString("base64")
 
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
         config: {
         responseModalities: ['IMAGE'],
         imageConfig: {
-            aspectRatio: '16:9',
+            aspectRatio: '1:1',
             imageSize: 'LARGE',
         },
         },

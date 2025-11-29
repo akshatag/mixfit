@@ -212,10 +212,10 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-neutral-50 flex flex-col items-center py-12 px-4">
-      <div className="max-w-5xl w-full bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row min-h-[600px]">
+      <div className="max-w-6xl w-full bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row min-h-[600px]">
         
         {/* Left Side: The Drop Zones */}
-        <div className="w-full md:w-1/3 bg-neutral-100 p-8 flex flex-col gap-6 border-r border-neutral-200">
+        <div className="w-full md:w-[32%] bg-neutral-100 p-8 flex flex-col gap-6 border-r border-neutral-200">
           <div>
             <h1 className="text-2xl font-bold text-neutral-900">
               mi<span className="italic text-blue-600 font-serif">x</span>fit
@@ -316,18 +316,15 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Right Side: The Visualization / Mannequin */}
-        <div className="w-full md:w-2/3 bg-white p-8 flex flex-col items-center justify-center relative min-h-[500px] md:min-h-0">
-          <div className="relative w-full h-full max-h-[600px] bg-neutral-50 rounded-2xl border border-neutral-100 overflow-hidden shadow-inner flex items-center justify-center p-6">
+        {/* Middle: The Visualization / Mannequin */}
+        <div className="w-full md:w-[58%] bg-white p-8 flex flex-col items-center justify-center relative min-h-[500px] md:min-h-0">
+          <div className="relative w-full h-full max-h-[600px] bg-white rounded-2xl border border-neutral-100 overflow-hidden flex items-center justify-center p-6">
              {/* Stock Photo of Man or Generated Image */}
              <img 
-               src={generatedImage || "/model.jpg"} 
+               src={generatedImage || "/model.png"} 
                alt="Model"
                className="max-w-full max-h-full object-contain opacity-95"
              />
-             
-             {/* Gradient overlay at bottom for effect */}
-             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
 
              {isGenerating && (
                <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-sm z-30">
@@ -342,43 +339,45 @@ export default function Home() {
              )}
           </div>
 
-          {/* History Thumbnails */}
-          {history.length > 0 && (
-            <div className="w-full mt-6">
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-sm font-medium text-neutral-500">History</p>
-                <button 
-                  onClick={clearHistory}
-                  className="text-xs text-red-500 hover:text-red-600 font-medium flex items-center gap-1 px-2 py-1 rounded hover:bg-red-50 transition-colors"
-                >
-                  <Trash2 size={12} />
-                  Clear
-                </button>
-              </div>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                {history.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    onClick={() => restoreHistory(item)}
-                    className={cn(
-                      "relative w-20 h-20 rounded-lg overflow-hidden border-2 flex-shrink-0 transition-all",
-                      generatedImage === item.generatedImage 
-                        ? "border-blue-500 ring-2 ring-blue-200" 
-                        : "border-neutral-200 hover:border-neutral-300"
-                    )}
-                  >
-                    <img 
-                      src={item.generatedImage} 
-                      alt={`History ${idx + 1}`} 
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          {/* History Thumbnails - Moved to separate panel */}
         </div>
 
+        {/* Right Side: History Sidebar */}
+        {history.length > 0 && (
+          <div className="w-full md:w-[10%] bg-neutral-50 border-l border-neutral-200 p-3 flex flex-col gap-3 overflow-y-auto max-h-[800px]">
+            <div className="flex items-center justify-between">
+              <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">History</p>
+              <button 
+                onClick={clearHistory}
+                className="p-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
+                title="Clear History"
+              >
+                <Trash2 size={12} />
+              </button>
+            </div>
+            
+            <div className="flex flex-col gap-2">
+              {history.map((item, idx) => (
+                <button
+                  key={item.id}
+                  onClick={() => restoreHistory(item)}
+                  className={cn(
+                    "relative w-full aspect-square rounded-lg overflow-hidden border-2 flex-shrink-0 transition-all group",
+                    generatedImage === item.generatedImage 
+                      ? "border-blue-500 ring-2 ring-blue-100" 
+                      : "border-neutral-200 hover:border-neutral-300"
+                  )}
+                >
+                  <img 
+                    src={item.generatedImage} 
+                    alt={`History ${idx + 1}`} 
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </main>
   )
